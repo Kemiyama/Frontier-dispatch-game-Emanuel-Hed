@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 
 namespace FrontierDispatch.Core
 {
@@ -19,22 +20,29 @@ namespace FrontierDispatch.Core
     {
         private readonly WorldData _world;
 
+        // this creates the dictionary,value being the Location.cs and the key being int.
+        private readonly Dictionary<int, Location> _locationsByID = new();
+
+        private readonly Dictionary<int, Location> 
+
         public WorldQueries(WorldData world)
         {
             _world = world ?? throw new ArgumentNullException(nameof(world));
+
+            // this lopp goes one by one in location and adds it to _locationByid
+            foreach (Location location in _world.Locations)
+            {
+                _locationsByID.Add(location.Id, location);
+            }
         }
 
         public Location? FindLocationById(int id)
         {
-            for (int i = 0; i < _world.Locations.Count; ++i)
+            // TryGetValue parses data from the dictionary _locationsByID and then returns it, if not found = null
+            if (_locationsByID.TryGetValue(id, out Location? location))
             {
-                Location location = _world.Locations[i];
-                if (location.Id == id)
-                {
-                    return location;
-                }
+                return location;
             }
-
             return null;
         }
 
