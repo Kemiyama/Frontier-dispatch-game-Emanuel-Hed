@@ -2,8 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.IO;
-
 namespace FrontierDispatch.Core
 {
     /// <summary>
@@ -21,25 +19,36 @@ namespace FrontierDispatch.Core
         private readonly WorldData _world;
 
         // this creates the dictionary,value being the Location.cs and the key being int.
-        private readonly Dictionary<int, Location> _locationsByID = new();
+        private readonly Dictionary<int, Location> _locationsById = new();
 
-        private readonly Dictionary<int, Location> 
+        private readonly Dictionary<int, List<Connection>> _outGoingConnections = new();
 
         public WorldQueries(WorldData world)
         {
             _world = world ?? throw new ArgumentNullException(nameof(world));
 
-            // this lopp goes one by one in location and adds it to _locationByid
+            // this lopp goes one by one in location and adds it to _locationByid. initialization
             foreach (Location location in _world.Locations)
             {
-                _locationsByID.Add(location.Id, location);
+                _locationsById.Add(location.Id, location);
+            }
+
+            foreach (Connection connection in _world.Connections)
+            {
+                if (!_outGoingConnections.TryGetValue(connection.FromLocationId, out List<Connection> outConnections))
+                {
+                    outConnections = new List<Connection>();
+                    _outGoingConnections.Add(connection.FromLocationId, outConnections);
+                }
+
+                outConnections.Add(connection);
             }
         }
 
         public Location? FindLocationById(int id)
         {
             // TryGetValue parses data from the dictionary _locationsByID and then returns it, if not found = null
-            if (_locationsByID.TryGetValue(id, out Location? location))
+            if (_locationsById.TryGetValue(id, out Location? location))
             {
                 return location;
             }
@@ -48,18 +57,13 @@ namespace FrontierDispatch.Core
 
         public IReadOnlyList<Connection> FindOutgoingConnections(int fromLocationId)
         {
-            var result = new List<Connection>();
-
-            for (int i = 0; i < _world.Connections.Count; ++i)
             {
-                Connection connection = _world.Connections[i];
-                if (connection.FromLocationId == fromLocationId)
+                if (_outGoingConnections.TryGetValue(fromLocationId, out List<Connection>? connection))
                 {
-                    result.Add(connection);
+                    return connection;
                 }
             }
-
-            return result;
+            return new List <Connection>();
         }
     }
 }
