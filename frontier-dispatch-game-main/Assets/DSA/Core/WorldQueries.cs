@@ -35,13 +35,15 @@ namespace FrontierDispatch.Core
 
             foreach (Connection connection in _world.Connections)
             {
+                // ! = not, it looks for a existing list for the starting location. So the code block runs if not found.
                 if (!_outGoingConnections.TryGetValue(connection.FromLocationId, out List<Connection> outConnections))
                 {
+                    // makes a new list. And stores that new list into _outgoing connections.
                     outConnections = new List<Connection>();
                     _outGoingConnections.Add(connection.FromLocationId, outConnections);
                 }
-
                 outConnections.Add(connection);
+                // adds a connection to the new list
             }
         }
 
