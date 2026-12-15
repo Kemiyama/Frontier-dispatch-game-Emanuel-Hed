@@ -32,7 +32,7 @@ namespace FrontierDispatch.Core
         {
             _heap.Add(new Entry(item, priority));
 
-            // Returns the count of list -1
+            // Returns the count of list -1, cause index starts at 0. While count starts at 1.
             int childIndex = _heap.Count - 1;
 
             while (childIndex > 0)
@@ -92,7 +92,6 @@ namespace FrontierDispatch.Core
             // here we save the last index, the one right outmost
             int lastIndex = _heap.Count - 1;
 
-            // here we move the right most index to the root. This creates duplicates, so we remove the lastindex 
             _heap[0] = _heap[lastIndex];
             _heap.RemoveAt(lastIndex);
 
@@ -119,7 +118,7 @@ namespace FrontierDispatch.Core
                 // So here we compare the rightchildindex value returned with the count. 
                 // If rightchildindex has value same or bigger than heap.count it returns false.
                 if (rightChildIndex < _heap.Count &&
-                    // here we're comparing if the rightchildindex is bigger than the left one
+                    // Checks whether the right child has a lower priority than the left child.
                     // cause we want the smaller child to be considered the first when going down the heap tree
                     _heap[rightChildIndex].Priority < _heap[leftChildIndex].Priority)
                 {
@@ -127,8 +126,7 @@ namespace FrontierDispatch.Core
                     smallestChildIndex = rightChildIndex;
                 }
 
-                // checking if the samllestchildindex is bigger than its parent, if it is we break.
-                // but during dequeue we break that rule. SWAG
+                // Checks if the parent has lower prio than its child, if it does the heap is ordered correctly and BREAK
                 if (_heap[parentIndex].Priority <= _heap[smallestChildIndex].Priority)
                 {
                     // The code block is done executing after this point
@@ -137,7 +135,8 @@ namespace FrontierDispatch.Core
 
                 // here we finally swap, we set a entry temp to the parent index. 
                 // Then we give the parent index the same value as the smallestchildindex,
-                // Now we have duplicate values so we finally swap out the parent index with the samllest child index.
+                // Now we have duplicate values. So we give the smallestchildindex the original parent value.
+
 
                 // also we do this swap thing cause apparently theres really no smooth way to swap out entries.
 
