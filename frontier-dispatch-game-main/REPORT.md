@@ -30,7 +30,17 @@ And a dictionary lookup has an average time complexity of o(1) much faster than 
 
 Describe important changes/retained choices, operations affected, and time/memory trade-offs.
 
-Answer:
+Answer: The baseline WorldQueries.cs implementation is inefficient when performing repeated lookups. It currently searches through locations one by one in a list, which has a time complexity of O(L).
+
+To improve this, i added dictionary using the location ID as the key and the corresponding Location object as the value. The dictionary is populated in the WorldQueries constructor. This changes the average lookup complexity from O(L) to O(1).
+
+I also added a second dictionary for outgoing connections. The location ID is used as the key, while the value is a list of connections originating from that location. This avoids scanning the entire connections collection every time outgoing connections are requested.
+
+The trade-off is that both dictionaries require additional memory and must be initialized when WorldQueries is constructed. However, this preparation reduces the amount of work required during repeated lookups.
+
+Think of a huge RTS game where the game constantly needs to locate specific units or locations. Being able to retrieve that data quickly can make a significant difference in performance.
+
+
 
 ## 3. Algorithms and adaptation
 
