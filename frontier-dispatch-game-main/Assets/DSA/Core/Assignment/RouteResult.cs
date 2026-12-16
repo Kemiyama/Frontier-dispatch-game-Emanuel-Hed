@@ -27,7 +27,7 @@ namespace FrontierDispatch.Core
         /// </summary>
         public IReadOnlyList<int> LocationIds { get; }
 
-        /// <summary>
+        /// <summary>DO
         /// Sum of the connection travel costs along the resulting route.
         /// </summary>
         public int TotalCost { get; }

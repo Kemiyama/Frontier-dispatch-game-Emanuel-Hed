@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace FrontierDispatch.Core
 {
@@ -14,14 +15,21 @@ namespace FrontierDispatch.Core
     /// </summary>
     public sealed class DijkstraRouteFinder
     {
-        private readonly WorldData _world;
+        private readonly WorldData _worldScript;
+
+        private readonly Connection _connectionScript;
+
+        private readonly WorldQueries _worldQueriesScript;
+       
 
         /// <summary>
         /// Constructor. Creates a route finder operating on the supplied world.
         /// </summary>
         public DijkstraRouteFinder(WorldData world)
         {
-            _world = world ?? throw new ArgumentNullException(nameof(world));
+            
+
+            _worldScript = world ?? throw new ArgumentNullException(nameof(world));
         }
 
         /// <summary>
@@ -33,8 +41,38 @@ namespace FrontierDispatch.Core
         /// </summary>
         public RouteResult FindRoute(int startLocationId, int goalLocationId)
         {
-            // TODO: implement Dijkstra using your prepared world representation
-            // and MinPriorityQueue<T>.
+            // Remembers the cheapst know to cost to each location
+            Dictionary<int, int> _distancesTraveled = new();
+            // Stores the last location we came from
+            Dictionary<int, int> _previousTraveled = new();
+
+            // Which location we should explore next.
+            MinPriorityQueue<int> queue = new();
+
+            _distancesTraveled[startLocationId] = 0;
+            queue.Enqueue(startLocationId, 0);
+
+            
+            while (queue.Count > 0)
+            {
+                // Queue.Dequeue returns the index with lowest priorty. 
+                int currentLocationId = queue.Dequeue();
+
+                // Here we initialize the list
+                IReadOnlyList<Connection> outgoingConnections =
+                    _worldQueriesScript.FindOutgoingConnections(currentLocationId);
+
+                // we then go through each outgoing connection
+                foreach (Connection edge in outgoingConnections)
+                {
+                    int nextLocationId = edge.ToLocationId;
+
+                    int newCost = _distancesTraveled[currentLocationId] + edge.TravelCost;
+                }
+                  
+
+            }
+
             throw new NotImplementedException();
         }
     }
