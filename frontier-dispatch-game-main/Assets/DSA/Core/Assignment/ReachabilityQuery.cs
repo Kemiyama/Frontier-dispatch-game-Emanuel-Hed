@@ -109,9 +109,12 @@ namespace FrontierDispatch.Core
                     if (!CheapestCosts.ContainsKey(nextLocationId) || 
                         newCost < CheapestCosts[nextLocationId])
                     {
+                        CheapestCosts[nextLocationId] = newCost;
 
+                        queue.Enqueue((nextLocationId, newCost), newCost);
                     }
                 }
+                return CheapestCosts;
             }
 
             // TODO: adapt shortest-path reasoning to the travel-cost budget.
