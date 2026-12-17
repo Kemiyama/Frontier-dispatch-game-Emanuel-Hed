@@ -22,6 +22,7 @@ namespace FrontierDispatch.Core
         private readonly WorldData _world;
 
         // we need this so we know all reachable locations
+
         private readonly WorldQueries _worldQueries;
 
 
@@ -45,12 +46,30 @@ namespace FrontierDispatch.Core
         {
 
             // This will store location ID, and cheapest known travel cost
+
             Dictionary<int, int> CheapestCosts = new();
 
+            MinPriorityQueue<(int LocationId, int Cost)> queue = new();
 
+            // this intializes the starting location
 
-            while (RouteResult )
+            CheapestCosts[startLocationId] = 0;
+            queue.Enqueue((startLocationId, 0), 0);
+
+            while (queue.Count > 0)
             {
+                // removes the location with the lowest prio
+
+                (int LocationId, int Cost) current = queue.Dequeue();
+
+                // Gives us its ID.
+
+                int currentLocationId = current.LocationId;
+
+                if (current.Cost != CheapestCosts[currentLocationId])
+                {
+                    continue;
+                }
 
             }
 
