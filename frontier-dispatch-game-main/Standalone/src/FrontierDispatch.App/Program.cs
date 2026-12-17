@@ -38,7 +38,10 @@ static void RunBaseline()
     // produces equivalent results after implementation changes.
     int checksum = 0;
 
-    const int iterations = 500000;
+    const int iterations = 500000000;
+
+    // Measure memory allocated by this thread before the queries. hope my dog ram got this in the bag
+    long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
 
     var sw = Stopwatch.StartNew();
 
@@ -53,13 +56,16 @@ static void RunBaseline()
         checksum += queries.FindOutgoingConnections(id).Count;
     }
 
-    sw.Stop();
+    long allocatedAfter = GC.GetAllocatedBytesForCurrentThread();
 
-    Console.WriteLine("Baseline world-query workload");
+    long allocatedBytes = allocatedAfter - allocatedBefore;
+
+    Console.WriteLine("MY OWN world-query workload");
     Console.WriteLine($"Locations: {world.Locations.Count}");
     Console.WriteLine($"Connections: {world.Connections.Count}");
     Console.WriteLine($"Iterations: {iterations}");
     Console.WriteLine($"Elapsed: {sw.ElapsedMilliseconds} ms");
+    Console.WriteLine($"Allocated: {allocatedBytes:N0} bytes");
     Console.WriteLine($"Checksum: {checksum}");
     Console.WriteLine("Absolute time varies by machine. Keep this result for before/after comparison.");
 }
