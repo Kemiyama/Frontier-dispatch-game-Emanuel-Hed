@@ -42,6 +42,9 @@ namespace FrontierDispatch.Core
         /// Only locations whose cheapest cost is within maxTravelCost should
         /// be included. The starting location has cost 0.
         /// </summary>
+        /// 
+
+        // Example Findreachable(1,10) one being the starting location, and then the allotted amount available for travel
         public IReadOnlyDictionary<int, int> FindReachable(int startLocationId, int maxTravelCost)
         {
 
@@ -70,7 +73,45 @@ namespace FrontierDispatch.Core
                 {
                     continue;
                 }
+                
+                // Basically a check to see if you've gone over the given budget
 
+                if (current.Cost > maxTravelCost)
+                {
+                    break;
+                }
+
+                // This fetches all out going connections leaving the one we're currently exploring
+
+                IReadOnlyList<Connection> outgoingConnections =
+                    _worldQueries.FindOutgoingConnections(currentLocationId);
+
+                // This goes node by node checking each connected node.
+
+                foreach (Connection edge in outgoingConnections)
+                {
+                    // gives us the ID we're taveling towards
+
+                    int nextLocationId = edge.ToLocationId;
+
+                    // adds up our accumlated travel cost
+
+                    int newCost = CheapestCosts[currentLocationId] + edge.TravelCost;
+
+                    if (newCost > maxTravelCost)
+                    {
+                        continue;
+                    }
+
+                    // same condition from dijkstra, checking if we've reached this location before
+                    // Or, Check if we have already reached it and found a cheaper route. And if either is true; return true
+
+                    if (!CheapestCosts.ContainsKey(nextLocationId) || 
+                        newCost < CheapestCosts[nextLocationId])
+                    {
+
+                    }
+                }
             }
 
             // TODO: adapt shortest-path reasoning to the travel-cost budget.
