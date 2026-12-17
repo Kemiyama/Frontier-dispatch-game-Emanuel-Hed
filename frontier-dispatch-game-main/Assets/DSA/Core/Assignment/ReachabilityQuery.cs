@@ -49,24 +49,20 @@ namespace FrontierDispatch.Core
         {
 
             // This will store location ID, and cheapest known travel cost
-
             Dictionary<int, int> CheapestCosts = new();
 
             MinPriorityQueue<(int LocationId, int Cost)> queue = new();
 
             // this intializes the starting location
-
             CheapestCosts[startLocationId] = 0;
             queue.Enqueue((startLocationId, 0), 0);
 
             while (queue.Count > 0)
             {
                 // removes the location with the lowest prio
-
                 (int LocationId, int Cost) current = queue.Dequeue();
 
                 // Gives us its ID.
-
                 int currentLocationId = current.LocationId;
 
                 if (current.Cost != CheapestCosts[currentLocationId])
@@ -75,27 +71,22 @@ namespace FrontierDispatch.Core
                 }
                 
                 // Basically a check to see if you've gone over the given budget
-
                 if (current.Cost > maxTravelCost)
                 {
                     break;
                 }
 
                 // This fetches all out going connections leaving the one we're currently exploring
-
                 IReadOnlyList<Connection> outgoingConnections =
                     _worldQueries.FindOutgoingConnections(currentLocationId);
 
                 // This goes node by node checking each connected node.
-
                 foreach (Connection edge in outgoingConnections)
                 {
                     // gives us the ID we're taveling towards
-
                     int nextLocationId = edge.ToLocationId;
 
                     // adds up our accumlated travel cost
-
                     int newCost = CheapestCosts[currentLocationId] + edge.TravelCost;
 
                     if (newCost > maxTravelCost)
@@ -105,7 +96,6 @@ namespace FrontierDispatch.Core
 
                     // same condition from dijkstra, checking if we've reached this location before
                     // Or, Check if we have already reached it and found a cheaper route. And if either is true; return true
-
                     if (!CheapestCosts.ContainsKey(nextLocationId) || 
                         newCost < CheapestCosts[nextLocationId])
                     {

@@ -38,12 +38,12 @@ namespace FrontierDispatch.Core
                 // ! = not, it looks for a existing list for the starting location. So the code block runs if not found.
                 if (!_outGoingConnections.TryGetValue(connection.FromLocationId, out List<Connection> outConnections))
                 {
-                    // makes a new list. And stores that new list into _outgoing connections.
+                    // makes a new list. And stores that new list into _outgoing connections
                     outConnections = new List<Connection>();
                     _outGoingConnections.Add(connection.FromLocationId, outConnections);
                 }
-                outConnections.Add(connection);
                 // adds a connection to the new list
+                outConnections.Add(connection);
             }
         }
 
@@ -60,11 +60,14 @@ namespace FrontierDispatch.Core
         public IReadOnlyList<Connection> FindOutgoingConnections(int fromLocationId)
         {
             {
+                // if we try to get value from outgoing connections we return connections from one location.
                 if (_outGoingConnections.TryGetValue(fromLocationId, out List<Connection>? connection))
                 {
                     return connection;
                 }
             }
+            
+            // Returns list with new info on connections between nodes
             return new List <Connection>();
         }
     }

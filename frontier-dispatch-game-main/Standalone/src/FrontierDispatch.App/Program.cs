@@ -30,7 +30,7 @@ static void RunBaseline()
     // produces equivalent results after implementation changes.
     int checksum = 0;
 
-    const int iterations = 5000;
+    const int iterations = 500000;
 
     var sw = Stopwatch.StartNew();
 

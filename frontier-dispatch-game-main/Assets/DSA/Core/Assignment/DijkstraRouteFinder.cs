@@ -38,16 +38,13 @@ namespace FrontierDispatch.Core
         /// </summary>
         public RouteResult FindRoute(int startLocationId, int goalLocationId)
         {
-            // Remembers the cheapst know to cost to each location
-
+            // Remembers the cheapest known cost to each location
             Dictionary<int, int> _distancesTraveled = new();
 
             // Stores the last location we came from
-
             Dictionary<int, int> _previousTraveled = new();
 
             // Which location we should explore next.
-
             MinPriorityQueue<(int LocationId, int Cost)> queue = new();
 
             int expandedCount = 0;
@@ -59,7 +56,6 @@ namespace FrontierDispatch.Core
             while (queue.Count > 0)
             {
                 // Queue.Dequeue returns the index with lowest priorty. 
-
                 (int LocationId, int cost) current = queue.Dequeue();
 
                 int currentLocationId = current.LocationId;
@@ -77,32 +73,27 @@ namespace FrontierDispatch.Core
                 expandedCount++;
 
                 // Here we initialize the list
-
                 IReadOnlyList<Connection> outgoingConnections =
                     _worldQueriesScript.FindOutgoingConnections(currentLocationId);
 
                 // we then go through each outgoing connection
-
                 foreach (Connection edge in outgoingConnections)
                 {
                     int nextLocationId = edge.ToLocationId;
 
                     // This parses the value from id and adds it into travel edge cost. 
                     // So its more like distance traveled plus the cost of next travel
-
                     int newCost = _distancesTraveled[currentLocationId] + edge.TravelCost;
 
                     // If next location does NOT exist in our already traveled dictionary its true
                     // But if the new cost is cheaper than the cost we already know, also true
-
                     if (!_distancesTraveled.ContainsKey(nextLocationId) || newCost < _distancesTraveled[nextLocationId])
                     {
-                        // this is the cost of the accumulated travel cost, so example after 3 travels its 7(0+2+5)
 
+                        // this is the cost of the accumulated travel cost, so example after 3 travels its 7(0+2+5)
                         _distancesTraveled[nextLocationId] = newCost;
 
                         // this stores the locations we came from.
-
                         _previousTraveled[nextLocationId] = currentLocationId;
 
                         queue.Enqueue((nextLocationId, newCost), newCost);
@@ -116,19 +107,16 @@ namespace FrontierDispatch.Core
             }
 
             // And this list will contain the IDs in order, the starting location and the goal.
-
             List<int> route = new();
 
             int currentId = goalLocationId;
 
             // This becomes false when both are the same, so at the end of the loop
-
             while (currentId != startLocationId)
             {
                 route.Add(currentId);
 
                 // looks up where the other iterations come from, so it goes one by one in the previoustravled list
-
                 currentId = _previousTraveled[currentId];
             }
 
