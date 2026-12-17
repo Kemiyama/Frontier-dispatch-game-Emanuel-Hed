@@ -44,5 +44,44 @@ namespace FrontierDispatch.Tests
             Assert.That(result.ContainsKey(0), Is.True);
             Assert.That(result[0], Is.EqualTo(0));
         }
+
+
+        [Test]
+        public void Dijkstra_ChoosesCheapestRoute_EvenWithMoreConnections()
+        {
+            // Arrange: create five locations.
+            var locations = new[]
+            {
+            new Location(0, "Start", new WorldPosition(0, 0), "Base"),
+            new Location(1, "A", new WorldPosition(1, 0), "Base"),
+            new Location(2, "B", new WorldPosition(0, 1), "Base"),
+            new Location(3, "Goal", new WorldPosition(3, 0), "Base"),
+            new Location(4, "C", new WorldPosition(2, 1), "Base")
+            };
+
+            // Route A: 0 -> 1 -> 3 = 20
+            // Route B: 0 -> 2 -> 4 -> 3 = 8
+            var connections = new[]
+            {
+            new Connection(0, 1, 10),
+            new Connection(1, 3, 10),
+
+            new Connection(0, 2, 2),
+            new Connection(2, 4, 2),
+            new Connection(4, 3, 4)
+            };
+
+            var world = new WorldData(locations, connections);
+            var finder = new DijkstraRouteFinder(world);
+
+            // Act
+            RouteResult result = finder.FindRoute(0, 3);
+
+            // Assert
+            Assert.That(result.Found, Is.True);
+            Assert.That(result.TotalCost, Is.EqualTo(8));
+            Assert.That(result.LocationIds, Is.EqualTo(new[] { 0, 2, 4, 3 }));
+        }
+
     }
 }

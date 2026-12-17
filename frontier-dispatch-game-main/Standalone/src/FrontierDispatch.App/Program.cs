@@ -38,7 +38,7 @@ static void RunBaseline()
     // produces equivalent results after implementation changes.
     int checksum = 0;
 
-    const int iterations = 500000000;
+    const int iterations = 500000;
 
     // Measure memory allocated by this thread before the queries. hope my dog ram got this in the bag
     long allocatedBefore = GC.GetAllocatedBytesForCurrentThread();
