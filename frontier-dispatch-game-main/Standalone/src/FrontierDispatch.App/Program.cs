@@ -23,8 +23,16 @@ static void RunBaseline()
 {
     // Build the dataset before timing the repeated runtime queries.
     // This baseline therefore measures query work, not world construction.
+
+    // CHANGED SO WE CAN ELAPSED TIME CLEAR
     WorldData world = WorldDatasetFactory.CreateMedium();
+
+    var preparationTimer = Stopwatch.StartNew();
     var queries = new WorldQueries(world);
+    preparationTimer.Stop();
+
+    Console.WriteLine("World preparation");
+    Console.WriteLine($"Elapsed: {preparationTimer.Elapsed.TotalMilliseconds:F3} ms");
 
     // The checksum provides a stable sanity check that the workload still
     // produces equivalent results after implementation changes.

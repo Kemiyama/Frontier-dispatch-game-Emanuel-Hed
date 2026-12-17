@@ -66,9 +66,9 @@ namespace FrontierDispatch.Core
                     return connection;
                 }
             }
-            
+
             // Returns list with new info on connections between nodes
-            return new List <Connection>();
+            return new List<Connection>();
         }
     }
 }
