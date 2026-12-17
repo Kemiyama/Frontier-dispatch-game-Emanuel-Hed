@@ -21,12 +21,17 @@ namespace FrontierDispatch.Core
     {
         private readonly WorldData _world;
 
+        // we need this so we know all reachable locations
+        private readonly WorldQueries _worldQueries;
+
+
         /// <summary>
         /// Creates a reachability query operating on the supplied world.
         /// </summary>
         public ReachabilityQuery(WorldData world)
         {
             _world = world ?? throw new ArgumentNullException(nameof(world));
+            _worldQueries = new WorldQueries(_world);
         }
 
         /// <summary>
@@ -38,6 +43,17 @@ namespace FrontierDispatch.Core
         /// </summary>
         public IReadOnlyDictionary<int, int> FindReachable(int startLocationId, int maxTravelCost)
         {
+
+            // This will store location ID, and cheapest known travel cost
+            Dictionary<int, int> CheapestCosts = new();
+
+
+
+            while (RouteResult )
+            {
+
+            }
+
             // TODO: adapt shortest-path reasoning to the travel-cost budget.
             throw new NotImplementedException();
         }
